@@ -1,6 +1,6 @@
 # HELIX Demo Code
 
-Minimal Flask application for testing the Code Intelligence Agent.
+Application for testing the Code Intelligence Agent.
 
 ## Features
 

@@ -43,4 +43,16 @@ public class UserController {
         }
         return ResponseEntity.notFound().build();
     }
+    
+    /**
+     * Create a new user
+     * 
+     * @param user User object to create
+     * @return Created user object
+     */
+    @PostMapping
+    public ResponseEntity<User> createUser(@RequestBody User user) {
+        User createdUser = userService.createUser(user);
+        return ResponseEntity.ok(createdUser);
+    }
 }

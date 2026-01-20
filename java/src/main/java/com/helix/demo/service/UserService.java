@@ -31,4 +31,17 @@ public class UserService {
                 .findFirst()
                 .orElse(null);
     }
+    
+    public User createUser(User user) {
+        // Generate new ID if not provided
+        if (user.getId() == null) {
+            Long maxId = users.stream()
+                    .mapToLong(User::getId)
+                    .max()
+                    .orElse(0L);
+            user.setId(maxId + 1);
+        }
+        users.add(user);
+        return user;
+    }
 }
